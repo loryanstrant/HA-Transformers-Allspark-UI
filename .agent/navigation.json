@@ -1,0 +1,917 @@
+{
+  "schema_version": "1.0",
+  "repository": "HA-Transformers-Allspark-UI",
+  "identity": {
+    "description": "Transformers Allspark UI is a HACS-ready Home Assistant custom integration that bundles:",
+    "default_branch": "main",
+    "languages": {
+      "JavaScript": 19,
+      "Python": 7
+    },
+    "topics": [],
+    "licence": "MIT License",
+    "file_count": 52
+  },
+  "start_here": {
+    "readme": "README.md",
+    "agents_md": "AGENTS.md",
+    "entry_points": [],
+    "decision_records": [],
+    "build_config": [
+      "custom_components/transformers_allspark_ui/manifest.json",
+      "hacs.json",
+      "package.json",
+      "pytest.ini"
+    ],
+    "source_roots": [
+      "src",
+      "custom_components",
+      "scripts",
+      "."
+    ]
+  },
+  "documentation": [
+    {
+      "path": ".github/copilot-instructions.md",
+      "title": "Copilot instructions — HA-Transformers-Allspark-UI",
+      "lines": 43,
+      "headings": [
+        {
+          "level": 2,
+          "text": "What this repo is",
+          "anchor": "what-this-repo-is"
+        },
+        {
+          "level": 2,
+          "text": "Two-layer build (important)",
+          "anchor": "two-layer-build-important"
+        },
+        {
+          "level": 2,
+          "text": "Repo shape",
+          "anchor": "repo-shape"
+        },
+        {
+          "level": 2,
+          "text": "Conventions",
+          "anchor": "conventions"
+        },
+        {
+          "level": 2,
+          "text": "Never",
+          "anchor": "never"
+        }
+      ]
+    },
+    {
+      "path": "CARD-EXAMPLES.md",
+      "title": "Card Examples",
+      "lines": 402,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Card Types",
+          "anchor": "card-types"
+        },
+        {
+          "level": 3,
+          "text": "1. Status Card",
+          "anchor": "1-status-card"
+        },
+        {
+          "level": 3,
+          "text": "2. Sensor Card",
+          "anchor": "2-sensor-card"
+        },
+        {
+          "level": 3,
+          "text": "3. Button Card",
+          "anchor": "3-button-card"
+        },
+        {
+          "level": 3,
+          "text": "4. Text Card",
+          "anchor": "4-text-card"
+        },
+        {
+          "level": 3,
+          "text": "5. Gauge Card",
+          "anchor": "5-gauge-card"
+        },
+        {
+          "level": 3,
+          "text": "6. Clock Card",
+          "anchor": "6-clock-card"
+        },
+        {
+          "level": 3,
+          "text": "7. Glance Card",
+          "anchor": "7-glance-card"
+        },
+        {
+          "level": 3,
+          "text": "8. Light Card",
+          "anchor": "8-light-card"
+        },
+        {
+          "level": 3,
+          "text": "9. Picture Card",
+          "anchor": "9-picture-card"
+        },
+        {
+          "level": 3,
+          "text": "10. Weather Card",
+          "anchor": "10-weather-card"
+        },
+        {
+          "level": 3,
+          "text": "11. Alarm Card",
+          "anchor": "11-alarm-card"
+        },
+        {
+          "level": 2,
+          "text": "Styling",
+          "anchor": "styling"
+        }
+      ]
+    },
+    {
+      "path": "CHANGELOG.md",
+      "title": "Changelog",
+      "lines": 16,
+      "headings": [
+        {
+          "level": 2,
+          "text": "0.6.0",
+          "anchor": "060"
+        }
+      ]
+    },
+    {
+      "path": "README.md",
+      "title": "Transformers Allspark UI",
+      "lines": 197,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Features",
+          "anchor": "features"
+        },
+        {
+          "level": 2,
+          "text": "Requirements",
+          "anchor": "requirements"
+        },
+        {
+          "level": 2,
+          "text": "Installation (HACS)",
+          "anchor": "installation-hacs"
+        },
+        {
+          "level": 2,
+          "text": "Font behavior",
+          "anchor": "font-behavior"
+        },
+        {
+          "level": 2,
+          "text": "Card options",
+          "anchor": "card-options"
+        },
+        {
+          "level": 2,
+          "text": "Themes included",
+          "anchor": "themes-included"
+        },
+        {
+          "level": 3,
+          "text": "Theme Examples",
+          "anchor": "theme-examples"
+        },
+        {
+          "level": 3,
+          "text": "Themes and card-mod",
+          "anchor": "themes-and-card-mod"
+        },
+        {
+          "level": 2,
+          "text": "Included cards",
+          "anchor": "included-cards"
+        },
+        {
+          "level": 2,
+          "text": "Full-page backdrop",
+          "anchor": "full-page-backdrop"
+        },
+        {
+          "level": 3,
+          "text": "Card Examples",
+          "anchor": "card-examples"
+        }
+      ]
+    },
+    {
+      "path": "THEME-EXAMPLES.md",
+      "title": "Theme Examples",
+      "lines": 102,
+      "headings": [
+        {
+          "level": 2,
+          "text": "Theme Variants",
+          "anchor": "theme-variants"
+        },
+        {
+          "level": 3,
+          "text": "Applying a theme (and where the font lands)",
+          "anchor": "applying-a-theme-and-where-the-font-lands"
+        },
+        {
+          "level": 3,
+          "text": "🌑 Transformers Dark",
+          "anchor": "-transformers-dark"
+        },
+        {
+          "level": 3,
+          "text": "☀️ Transformers Light",
+          "anchor": "-transformers-light"
+        },
+        {
+          "level": 3,
+          "text": "🪙 Transformers Silver",
+          "anchor": "-transformers-silver"
+        },
+        {
+          "level": 3,
+          "text": "⚙️ Transformers Dirty Metal",
+          "anchor": "-transformers-dirty-metal"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "source_roots": [
+      "src",
+      "custom_components",
+      "scripts",
+      "."
+    ],
+    "symbol_source": "repomix (tree-sitter signatures)",
+    "routes": [],
+    "files": [
+      {
+        "path": "custom_components/transformers_allspark_ui/__init__.py",
+        "symbols": [
+          {
+            "kind": "function",
+            "name": "async_setup",
+            "parent": "",
+            "signature": "async_setup(hass: HomeAssistant, config: dict[str, Any]) -> bool"
+          },
+          {
+            "kind": "function",
+            "name": "async_setup_entry",
+            "parent": "",
+            "signature": "async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool"
+          },
+          {
+            "kind": "function",
+            "name": "async_unload_entry",
+            "parent": "",
+            "signature": "async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool"
+          },
+          {
+            "kind": "function",
+            "name": "async_reload_entry",
+            "parent": "",
+            "signature": "async_reload_entry(hass: HomeAssistant, entry: ConfigEntry) -> None"
+          },
+          {
+            "kind": "function",
+            "name": "async_migrate_entry",
+            "parent": "",
+            "signature": "async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool"
+          },
+          {
+            "kind": "class",
+            "name": "AllsparkUIManager",
+            "parent": "",
+            "signature": "class AllsparkUIManager"
+          },
+          {
+            "kind": "function",
+            "name": "async_setup",
+            "parent": "AllsparkUIManager",
+            "signature": "async_setup(self) -> None"
+          },
+          {
+            "kind": "function",
+            "name": "async_cancel_retries",
+            "parent": "AllsparkUIManager",
+            "signature": "async_cancel_retries(self) -> None"
+          }
+        ]
+      },
+      {
+        "path": "custom_components/transformers_allspark_ui/config_flow.py",
+        "symbols": [
+          {
+            "kind": "class",
+            "name": "TransformersAllsparkUIConfigFlow",
+            "parent": "",
+            "signature": "class TransformersAllsparkUIConfigFlow(config_entries.ConfigFlow, domain=DOMAIN)"
+          },
+          {
+            "kind": "class",
+            "name": "TransformersAllsparkUIOptionsFlow",
+            "parent": "",
+            "signature": "class TransformersAllsparkUIOptionsFlow(config_entries.OptionsFlowWithReload)"
+          }
+        ]
+      },
+      {
+        "path": "custom_components/transformers_allspark_ui/const.py",
+        "symbols": [
+          {
+            "kind": "const",
+            "name": "DOMAIN",
+            "parent": "",
+            "signature": "DOMAIN: Final = \"transformers_allspark_ui\""
+          },
+          {
+            "kind": "const",
+            "name": "NAME",
+            "parent": "",
+            "signature": "NAME: Final = \"Transformers Allspark UI\""
+          },
+          {
+            "kind": "const",
+            "name": "MANIFEST_PATH",
+            "parent": "",
+            "signature": "MANIFEST_PATH: Final = Path(__file__).parent / \"manifest.json\""
+          },
+          {
+            "kind": "const",
+            "name": "INTEGRATION_VERSION",
+            "parent": "",
+            "signature": "INTEGRATION_VERSION: Final = json.loads(MANIFEST_PATH.read_text(encoding=\"utf-8\"))[\"version\"]"
+          },
+          {
+            "kind": "const",
+            "name": "STATIC_DIRECTORY_NAME",
+            "parent": "",
+            "signature": "STATIC_DIRECTORY_NAME: Final = \"www\""
+          },
+          {
+            "kind": "const",
+            "name": "STATIC_URL_BASE",
+            "parent": "",
+            "signature": "STATIC_URL_BASE: Final = \"/transformers_allspark_ui_static\""
+          },
+          {
+            "kind": "const",
+            "name": "CARD_BUNDLE_FILENAME",
+            "parent": "",
+            "signature": "CARD_BUNDLE_FILENAME: Final = \"transformers-cards.js\""
+          },
+          {
+            "kind": "const",
+            "name": "FONT_STYLESHEET_FILENAME",
+            "parent": "",
+            "signature": "FONT_STYLESHEET_FILENAME: Final = \"transformers-fonts.css\""
+          },
+          {
+            "kind": "const",
+            "name": "THEME_SHIM_FILENAME",
+            "parent": "",
+            "signature": "THEME_SHIM_FILENAME: Final = \"transformers-theme-shim.js\""
+          },
+          {
+            "kind": "const",
+            "name": "THEME_SOURCE_FILENAME",
+            "parent": "",
+            "signature": "THEME_SOURCE_FILENAME: Final = \"transformers-themes.yaml\""
+          },
+          {
+            "kind": "const",
+            "name": "THEME_INSTALL_FILENAME",
+            "parent": "",
+            "signature": "THEME_INSTALL_FILENAME: Final = \"transformers-allspark-ui.yaml\""
+          },
+          {
+            "kind": "const",
+            "name": "BACKGROUND_FILENAME",
+            "parent": "",
+            "signature": "BACKGROUND_FILENAME: Final = \"transformers-background.png\""
+          },
+          {
+            "kind": "const",
+            "name": "BACKGROUND_STATIC_URL",
+            "parent": "",
+            "signature": "BACKGROUND_STATIC_URL: Final = f\"{STATIC_URL_BASE}/backgrounds/{BACKGROUND_FILENAME}\""
+          },
+          {
+            "kind": "const",
+            "name": "RESOURCE_VERSION_QUERY",
+            "parent": "",
+            "signature": "RESOURCE_VERSION_QUERY: Final = f\"v={INTEGRATION_VERSION}\""
+          },
+          {
+            "kind": "const",
+            "name": "RESOURCE_TYPE_MODULE",
+            "parent": "",
+            "signature": "RESOURCE_TYPE_MODULE: Final = \"module\""
+          },
+          {
+            "kind": "const",
+            "name": "RESOURCE_TYPE_STYLESHEET",
+            "parent": "",
+            "signature": "RESOURCE_TYPE_STYLESHEET: Final = \"css\""
+          },
+          {
+            "kind": "const",
+            "name": "RESOURCE_DEFINITIONS",
+            "parent": "",
+            "signature": "RESOURCE_DEFINITIONS: Final = ("
+          },
+          {
+            "kind": "const",
+            "name": "LEGACY_RESOURCE_PATHS",
+            "parent": "",
+            "signature": "LEGACY_RESOURCE_PATHS: Final = ("
+          },
+          {
+            "kind": "const",
+            "name": "MIGRATION_ISSUE_PREFIX",
+            "parent": "",
+            "signature": "MIGRATION_ISSUE_PREFIX: Final = \"migrate_unsupported_version_\""
+          },
+          {
+            "kind": "const",
+            "name": "CONF_DEFAULT_FONT_STYLE",
+            "parent": "",
+            "signature": "CONF_DEFAULT_FONT_STYLE: Final = \"default_font_style\""
+          },
+          {
+            "kind": "const",
+            "name": "CONF_MANAGE_LOVELACE_RESOURCES",
+            "parent": "",
+            "signature": "CONF_MANAGE_LOVELACE_RESOURCES: Final = \"manage_lovelace_resources\""
+          },
+          {
+            "kind": "const",
+            "name": "CONF_MANAGE_THEMES",
+            "parent": "",
+            "signature": "CONF_MANAGE_THEMES: Final = \"manage_themes\""
+          },
+          {
+            "kind": "const",
+            "name": "FONT_STYLE_THEME",
+            "parent": "",
+            "signature": "FONT_STYLE_THEME: Final = \"theme\""
+          },
+          {
+            "kind": "const",
+            "name": "FONT_STYLE_G1",
+            "parent": "",
+            "signature": "FONT_STYLE_G1: Final = \"g1\""
+          },
+          {
+            "kind": "const",
+            "name": "FONT_STYLE_MOVIE",
+            "parent": "",
+            "signature": "FONT_STYLE_MOVIE: Final = \"movie\""
+          },
+          {
+            "kind": "const",
+            "name": "FONT_STYLE_OPTIONS",
+            "parent": "",
+            "signature": "FONT_STYLE_OPTIONS: Final = ("
+          },
+          {
+            "kind": "const",
+            "name": "DEFAULT_ENTRY_DATA",
+            "parent": "",
+            "signature": "DEFAULT_ENTRY_DATA: Final ="
+          },
+          {
+            "kind": "const",
+            "name": "THEME_NAMES",
+            "parent": "",
+            "signature": "THEME_NAMES: Final = ("
+          }
+        ]
+      },
+      {
+        "path": "custom_components/transformers_allspark_ui/repairs.py",
+        "symbols": [
+          {
+            "kind": "class",
+            "name": "MigrationRepairFlow",
+            "parent": "",
+            "signature": "class MigrationRepairFlow(RepairsFlow)"
+          }
+        ]
+      },
+      {
+        "path": "scripts/generate-brand-assets.mjs",
+        "symbols": [
+          {
+            "kind": "function",
+            "name": "crc32",
+            "parent": "",
+            "signature": "function crc32(buffer)"
+          },
+          {
+            "kind": "function",
+            "name": "chunk",
+            "parent": "",
+            "signature": "function chunk(type, data)"
+          },
+          {
+            "kind": "function",
+            "name": "writePng",
+            "parent": "",
+            "signature": "function writePng(filePath, width, height, pixels)"
+          },
+          {
+            "kind": "function",
+            "name": "createSurface",
+            "parent": "",
+            "signature": "function createSurface(width, height)"
+          },
+          {
+            "kind": "function",
+            "name": "setPixel",
+            "parent": "",
+            "signature": "function setPixel(pixels, width, x, y, rgba)"
+          },
+          {
+            "kind": "function",
+            "name": "hex",
+            "parent": "",
+            "signature": "function hex(color, alpha = 255)"
+          },
+          {
+            "kind": "function",
+            "name": "lerp",
+            "parent": "",
+            "signature": "function lerp(a, b, t)"
+          },
+          {
+            "kind": "function",
+            "name": "gradientStops",
+            "parent": "",
+            "signature": "function gradientStops(stops, t)"
+          },
+          {
+            "kind": "function",
+            "name": "pointInPolygon",
+            "parent": "",
+            "signature": "function pointInPolygon(x, y, points)"
+          },
+          {
+            "kind": "function",
+            "name": "drawPolygon",
+            "parent": "",
+            "signature": "function drawPolygon(pixels, width, height, points, shadeFn)"
+          },
+          {
+            "kind": "function",
+            "name": "drawRect",
+            "parent": "",
+            "signature": "function drawRect(pixels, width, x0, y0, x1, y1, color)"
+          },
+          {
+            "kind": "function",
+            "name": "drawSoftShadow",
+            "parent": "",
+            "signature": "function drawSoftShadow(pixels, width, height, points, radius, color)"
+          },
+          {
+            "kind": "function",
+            "name": "scaled",
+            "parent": "",
+            "signature": "function scaled(points, sx, sy)"
+          },
+          {
+            "kind": "function",
+            "name": "metallicShade",
+            "parent": "",
+            "signature": "function metallicShade(stops, minX, maxX, minY, maxY)"
+          },
+          {
+            "kind": "function",
+            "name": "makeIcon",
+            "parent": "",
+            "signature": "function makeIcon(width, height)"
+          },
+          {
+            "kind": "function",
+            "name": "makeLogo",
+            "parent": "",
+            "signature": "function makeLogo(width, height)"
+          }
+        ]
+      },
+      {
+        "path": "src/alarm-card.js",
+        "symbols": [
+          {
+            "kind": "class",
+            "name": "TransformersAlarmCard",
+            "parent": "",
+            "signature": "class TransformersAlarmCard extends TransformersBaseCard"
+          }
+        ]
+      },
+      {
+        "path": "src/base-card.js",
+        "symbols": [
+          {
+            "kind": "const",
+            "name": "uniqueValues",
+            "parent": "",
+            "signature": "const uniqueValues = (values)"
+          },
+          {
+            "kind": "const",
+            "name": "escapeSvgText",
+            "parent": "",
+            "signature": "const escapeSvgText = (value)"
+          },
+          {
+            "kind": "const",
+            "name": "getStubCandidates",
+            "parent": "",
+            "signature": "const getStubCandidates = (hass, entities = [], entitiesFallback = []) =>"
+          },
+          {
+            "kind": "const",
+            "name": "isAvailableEntity",
+            "parent": "",
+            "signature": "export const isAvailableEntity = (stateObj)"
+          },
+          {
+            "kind": "const",
+            "name": "isNumericEntity",
+            "parent": "",
+            "signature": "export const isNumericEntity = (stateObj)"
+          },
+          {
+            "kind": "const",
+            "name": "pickStubEntity",
+            "parent": "",
+            "signature": "export const pickStubEntity = ("
+          },
+          {
+            "kind": "const",
+            "name": "pickStubEntities",
+            "parent": "",
+            "signature": "export const pickStubEntities = ("
+          },
+          {
+            "kind": "const",
+            "name": "createPreviewImageDataUri",
+            "parent": "",
+            "signature": "export const createPreviewImageDataUri = ("
+          },
+          {
+            "kind": "class",
+            "name": "TransformersBaseCard",
+            "parent": "",
+            "signature": "export class TransformersBaseCard extends LitElement"
+          },
+          {
+            "kind": "const",
+            "name": "toCss",
+            "parent": "",
+            "signature": "const toCss = (v)"
+          },
+          {
+            "kind": "const",
+            "name": "set",
+            "parent": "",
+            "signature": "const set = (prop, val)"
+          }
+        ]
+      },
+      {
+        "path": "src/button-card.js",
+        "symbols": [
+          {
+            "kind": "class",
+            "name": "TransformersButtonCard",
+            "parent": "",
+            "signature": "class TransformersButtonCard extends TransformersBaseCard"
+          }
+        ]
+      },
+      {
+        "path": "src/clock-card.js",
+        "symbols": [
+          {
+            "kind": "class",
+            "name": "TransformersClockCard",
+            "parent": "",
+            "signature": "class TransformersClockCard extends TransformersBaseCard"
+          },
+          {
+            "kind": "const",
+            "name": "tick",
+            "parent": "",
+            "signature": "const tick = () =>"
+          }
+        ]
+      },
+      {
+        "path": "src/editor.js",
+        "symbols": [
+          {
+            "kind": "const",
+            "name": "ent",
+            "parent": "",
+            "signature": "const ent = (domain) => ("
+          },
+          {
+            "kind": "const",
+            "name": "entMulti",
+            "parent": "",
+            "signature": "const entMulti = (domain) => ("
+          },
+          {
+            "kind": "const",
+            "name": "sel",
+            "parent": "",
+            "signature": "const sel = (...opts) => ("
+          },
+          {
+            "kind": "const",
+            "name": "withAppearance",
+            "parent": "",
+            "signature": "const withAppearance = (fields)"
+          },
+          {
+            "kind": "class",
+            "name": "TransformersCardEditor",
+            "parent": "",
+            "signature": "class TransformersCardEditor extends HTMLElement"
+          }
+        ]
+      },
+      {
+        "path": "src/gauge-card.js",
+        "symbols": [
+          {
+            "kind": "class",
+            "name": "TransformersGaugeCard",
+            "parent": "",
+            "signature": "class TransformersGaugeCard extends TransformersBaseCard"
+          },
+          {
+            "kind": "const",
+            "name": "isPreviewNumericEntity",
+            "parent": "",
+            "signature": "const isPreviewNumericEntity = (stateObj)"
+          }
+        ]
+      },
+      {
+        "path": "src/glance-card.js",
+        "symbols": [
+          {
+            "kind": "class",
+            "name": "TransformersGlanceCard",
+            "parent": "",
+            "signature": "class TransformersGlanceCard extends TransformersBaseCard"
+          }
+        ]
+      },
+      {
+        "path": "src/light-card.js",
+        "symbols": [
+          {
+            "kind": "class",
+            "name": "TransformersLightCard",
+            "parent": "",
+            "signature": "class TransformersLightCard extends TransformersBaseCard"
+          },
+          {
+            "kind": "const",
+            "name": "h",
+            "parent": "",
+            "signature": "const h = (n)"
+          }
+        ]
+      },
+      {
+        "path": "src/picture-card.js",
+        "symbols": [
+          {
+            "kind": "class",
+            "name": "TransformersPictureCard",
+            "parent": "",
+            "signature": "class TransformersPictureCard extends TransformersBaseCard"
+          }
+        ]
+      },
+      {
+        "path": "src/sensor-card.js",
+        "symbols": [
+          {
+            "kind": "class",
+            "name": "TransformersSensorCard",
+            "parent": "",
+            "signature": "class TransformersSensorCard extends TransformersBaseCard"
+          },
+          {
+            "kind": "const",
+            "name": "isPreviewNumericEntity",
+            "parent": "",
+            "signature": "const isPreviewNumericEntity = (stateObj)"
+          }
+        ]
+      },
+      {
+        "path": "src/status-card.js",
+        "symbols": [
+          {
+            "kind": "class",
+            "name": "TransformersStatusCard",
+            "parent": "",
+            "signature": "class TransformersStatusCard extends TransformersBaseCard"
+          }
+        ]
+      },
+      {
+        "path": "src/text-card.js",
+        "symbols": [
+          {
+            "kind": "class",
+            "name": "TransformersTextCard",
+            "parent": "",
+            "signature": "class TransformersTextCard extends TransformersBaseCard"
+          }
+        ]
+      },
+      {
+        "path": "src/theme-shim.js",
+        "symbols": [
+          {
+            "kind": "const",
+            "name": "applyTo",
+            "parent": "",
+            "signature": "const applyTo = (root) =>"
+          },
+          {
+            "kind": "const",
+            "name": "sweep",
+            "parent": "",
+            "signature": "const sweep = (root) =>"
+          }
+        ]
+      },
+      {
+        "path": "src/transformers-cards.js",
+        "symbols": [
+          {
+            "kind": "const",
+            "name": "registerCard",
+            "parent": "",
+            "signature": "const registerCard = (definition) =>"
+          }
+        ]
+      },
+      {
+        "path": "src/weather-card.js",
+        "symbols": [
+          {
+            "kind": "class",
+            "name": "TransformersWeatherCard",
+            "parent": "",
+            "signature": "class TransformersWeatherCard extends TransformersBaseCard"
+          }
+        ]
+      }
+    ]
+  },
+  "tests": [
+    "tests/__init__.py",
+    "tests/conftest.py",
+    "tests/test_migration.py"
+  ],
+  "operations": [
+    ".github/workflows/release.yaml",
+    ".github/workflows/validate.yaml"
+  ],
+  "limitations": {
+    "unparsed_languages": [],
+    "excluded_dirs": [],
+    "code_map_truncated": false,
+    "code_map_symbols_capped": true,
+    "tracked_files_only": true
+  },
+  "generated": {
+    "source_commit": "0e7dddd0d850e299f51503454f7c3206881983d8",
+    "content_hash": "fb79d50af73dd745",
+    "generator": "navgen"
+  }
+}
